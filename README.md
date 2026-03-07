@@ -19,6 +19,12 @@ La herramienta ofrece tres funciones principales:
 
 Una vez encontrados duplicados, la herramienta ofrece una interfaz visual que agrupa los resultados, permitiendo seleccionar rápidamente qué imagen conservar y procesando el resto a la papelera.
 
+## 🚀 Descarga
+
+Para usar la utilidad de forma sencilla, puedes descargar el ejecutable `.exe` directamente desde la sección de **Releases** en GitHub:
+
+👉 [**GitHub Releases**](https://github.com/firogv96/images-py/releases)
+
 ## ¿Cómo se usa?
 
 Para utilizar la herramienta:
