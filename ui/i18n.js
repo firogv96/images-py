@@ -39,11 +39,18 @@ const translations = {
     ready: "Ready.",
     help_title: "Help",
     about_title: "About",
+    info_title: "📰 Information",
     help_text: `
-            <p><strong>Convert HEIC:</strong> Select a folder and convert Apple HEIC formats to JPG. You can choose to delete originals and rename files with their EXIF capture date.</p>
-            <p><strong>Rename Images:</strong> Automatically renames supported images using their EXIF capture date based on the selected format.</p>
-            <p><strong>Find Duplicates:</strong> Scans for identical files using SHA-256 for exact matches, pHash for visual similarities, or by exact file name. Once finding duplicates, you can review groups, open folder paths, disable specific groups, and use manual or auto-selection actions to choose what to keep.</p>
+            <p><strong>Convert HEIC:</strong> Select a folder and convert Apple HEIC formats to JPG. You can choose to delete originals and rename files with their EXIF capture date.</p></br>
+            <p><strong>Rename Images:</strong> Automatically renames supported images using their EXIF capture date based on the selected format.</p></br>
+            <p><strong>Find Duplicates:</strong> Scans for identical files using SHA-256 for exact matches, pHash for visual similarities, or by exact file name. Once finding duplicates, you can review groups, open folder paths, disable specific groups, and use manual or auto-selection actions to choose what to keep.</p></br>
             <p><strong>General Features:</strong> Detailed operational logs that can be copied, progress tracking allowing tasks to be stopped, and execution time statistics.</p>
+        `,
+    info_text: `
+            <p><strong>Utilidad Imágenes Py</strong></p></br>
+            <p>Version: v2.0</p>
+            <p>Created by: <strong>Firo</strong></p>
+            <p>Contact: <a href="mailto:firogv96@outlook.com">firogv96@outlook.com</a></p>
         `,
     err_no_folder: "Please select a folder first.",
     confirm_convert: "Are you sure you want to start the conversion process?",
@@ -104,11 +111,18 @@ const translations = {
     ready: "Listo.",
     help_title: "Ayuda",
     about_title: "Acerca de",
+    info_title: "📰 Información",
     help_text: `
             <p><strong>Convertir HEIC:</strong> Selecciona una carpeta y convierte los formatos HEIC de Apple a JPG. Puedes borrar los originales y renombrarlos con la fecha EXIF.</p></br>
             <p><strong>Renombrar Imágenes:</strong> Renombra automáticamente las imágenes usando su fecha de captura EXIF según el formato elegido.</p></br>
             <p><strong>Buscar Duplicados:</strong> Escanea archivos idénticos usando SHA-256 para exactos, pHash para similares visuales, o por nombre. En los resultados, puedes revisar grupos, abrir carpetas, desactivar grupos concretos y usar la selección manual o acciones automáticas para elegir qué archivo conservar.</p></br>
             <p><strong>Funciones Generales:</strong> Registros de operaciones que pueden ser copiados, barras de progreso de las que puedes detener procesos y estadísticas de tiempo de ejecución.</p>
+        `,
+    info_text: `
+            <p><strong>Utilidad Imágenes Py</strong></p></br>
+            <p>Versión: v2.0</p>
+            <p>Creado por: <strong>Firo</strong></p>
+            <p>Contacto: <a href="mailto:firogv96@outlook.com">firogv96@outlook.com</a></p>
         `,
     err_no_folder: "Por favor selecciona una carpeta primero.",
     confirm_convert: "¿Estás seguro de iniciar el proceso de conversión?",
@@ -161,6 +175,11 @@ function setLanguage(lang) {
   const helpContent = document.getElementById("help-content");
   if (helpContent) {
     helpContent.innerHTML = translations[lang].help_text;
+  }
+
+  const infoContent = document.getElementById("info-content");
+  if (infoContent) {
+    infoContent.innerHTML = translations[lang].info_text;
   }
 }
 

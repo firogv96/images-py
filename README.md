@@ -4,7 +4,7 @@
 
 ## ¿Qué es este programa?
 
-**Utilidad de Imágenes Py** es una herramienta de escritorio diseñada para facilitar la conversión de imágenes de HEIC a JPG, renombrarlas y buscar duplicados. Proporciona una interfaz gráfica de usuario sencilla para realizar tareas que comúnmente requieren el uso de varias herramientas distintas o la línea de comandos, centralizando la agilización estas tareas.
+**Utilidad de Imágenes Py** es una herramienta de escritorio diseñada para facilitar la conversión de imágenes de HEIC a JPG, renombrarlas y buscar duplicados. Proporciona una interfaz gráfica de usuario sencilla para realizar tareas que comúnmente requieren el uso de varias herramientas distintas o la línea de comandos, centralizando la agilización estas tareas. Además, la utilidad permite poner la interfaz en idiomas inglés y español, y en modo claro u oscuro.
 
 ## ¿Para qué se usa?
 

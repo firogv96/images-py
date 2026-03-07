@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Utilidad Imágenes Py</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -524,15 +525,10 @@
 
     <!-- Info Modal -->
     <div id="modal-info" class="modal" style="display: none">
-      <h3>📰 Información / About</h3>
-      <p>
-        <strong>Gestor de Fotos - Utilidad Imágenes Py</strong><br />
-        Version: v2.0
-      </p>
-      <p>Creado por: <strong>Firo</strong></p>
-      <p>
-        Contacto: <a href="mailto:firogv96@outlook.com">firogv96@outlook.com</a>
-      </p>
+      <h3 data-i18n="info_title">📰 Información / About</h3>
+      <div id="info-content">
+        <!-- Will be populated by JS based on language -->
+      </div>
       <div class="modal-actions">
         <button class="btn primary close-modal" data-i18n="close">Close</button>
       </div>
