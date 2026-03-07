@@ -76,7 +76,10 @@ def get_init_config():
     except Exception:
         pass
 
-    return {"lang": lang, "theme": theme}
+    import sys
+
+    is_production = hasattr(sys, "frozen") or hasattr(sys, "_MEIPASS")
+    return {"lang": lang, "theme": theme, "is_production": is_production}
 
 
 # Wrapper for async operations

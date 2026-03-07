@@ -48,7 +48,7 @@ const translations = {
         `,
     info_text: `
             <p><strong>Utilidad Imágenes Py</strong></p></br>
-            <p>Version: v2.0</p>
+            <p>Version: v2.0.1</p>
             <p>Created by: <strong>Firo</strong></p>
             <p>Contact: <a href="mailto:firogv96@outlook.com">firogv96@outlook.com</a></p>
         `,
@@ -120,7 +120,7 @@ const translations = {
         `,
     info_text: `
             <p><strong>Utilidad Imágenes Py</strong></p></br>
-            <p>Versión: v2.0</p>
+            <p>Versión: v2.0.1</p>
             <p>Creado por: <strong>Firo</strong></p>
             <p>Contacto: <a href="mailto:firogv96@outlook.com">firogv96@outlook.com</a></p>
         `,

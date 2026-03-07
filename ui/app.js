@@ -544,6 +544,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setLanguage(config.lang || "en");
         isDark = config.theme === "dark";
         document.documentElement.setAttribute("data-theme", config.theme);
+
+        if (config.is_production) {
+          document.addEventListener("contextmenu", (event) =>
+            event.preventDefault(),
+          );
+        }
       });
   }, 500);
 });
