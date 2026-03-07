@@ -21,9 +21,7 @@ Una vez encontrados duplicados, la herramienta ofrece una interfaz visual que ag
 
 ## 🚀 Descarga
 
-Para usar la utilidad de forma sencilla, puedes descargar el ejecutable `.exe` directamente desde la sección de **Releases** en GitHub:
-
-👉 [**GitHub Releases**](https://github.com/firogv96/images-py/releases)
+Para usar la utilidad de forma sencilla, puedes descargar el ejecutable `.exe` directamente desde la sección de [**Releases**](https://github.com/firogv96/images-py/releases)
 
 ## ¿Cómo se usa?
 
