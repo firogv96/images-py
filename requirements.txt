@@ -1,0 +1,7 @@
+eel
+Pillow
+pillow-heif
+piexif
+imagehash
+send2trash
+pyinstaller

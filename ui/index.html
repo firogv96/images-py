@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utilidad Imágenes Py</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="site-branding">
+          <div class="logo">📸</div>
+          <h2>Imágenes Py</h2>
+        </div>
+        <nav class="nav-menu">
+          <button
+            class="nav-btn active"
+            data-tab="convert"
+            data-i18n="nav_convert"
+          >
+            Convert HEIC
+          </button>
+          <button class="nav-btn" data-tab="rename" data-i18n="nav_rename">
+            Rename Images
+          </button>
+          <button class="nav-btn" data-tab="dupes" data-i18n="nav_dupes">
+            Find Duplicates
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button id="btn-theme" title="Toggle Theme">🌓</button>
+          <button id="btn-lang" title="Toggle Language">🌐</button>
+          <button id="btn-help" title="Help" data-i18n-title="help_title">
+            ❓
+          </button>
+          <button id="btn-info" title="About" data-i18n-title="about_title">
+            ℹ️
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="top-bar">
+          <div class="input-group">
+            <label data-i18n="select_folder">Select Folder:</label>
+            <div class="folder-select-wrapper">
+              <input
+                type="text"
+                id="folder-path"
+                readonly
+                placeholder="..."
+                data-i18n-placeholder="folder_placeholder"
+              />
+              <button id="btn-browse" class="btn primary" data-i18n="browse">
+                Browse
+              </button>
+            </div>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="chk-subfolders" />
+            <label for="chk-subfolders" data-i18n="include_subfolders"
+              >Include subfolders</label
+            >
+          </div>
+        </div>
+
+        <div class="tab-content-container">
+          <!-- TAB: CONVERT -->
+          <div id="tab-convert" class="tab-pane active fade-in">
+            <div class="tab-header">
+              <h2 data-i18n="title_convert">Convert HEIC to JPG</h2>
+              <button
+                id="btn-start-convert"
+                class="btn primary"
+                data-i18n="start_convert"
+              >
+                Start Conversion
+              </button>
+            </div>
+            <div class="options-panel">
+              <div class="option-row">
+                <input type="checkbox" id="convert-del-orig" />
+                <label for="convert-del-orig" data-i18n="del_original"
+                  >Delete original HEIC (Move to Trash)</label
+                >
+              </div>
+              <div class="option-row">
+                <input type="checkbox" id="convert-rename" />
+                <label for="convert-rename" data-i18n="rename_capture"
+                  >Rename with capture date</label
+                >
+              </div>
+              <div
+                class="option-row indent"
+                id="convert-rename-options"
+                style="display: none"
+              >
+                <label data-i18n="date_format">Date Format:</label>
+                <select id="convert-date-format">
+                  <option value="%Y%m%d">AAAAMMDD</option>
+                  <option value="%Y-%m-%d">AAAA-MM-DD</option>
+                  <option value="%Y_%m_%d" selected>AAAA_MM_DD</option>
+                  <option value="%Y.%m.%d">AAAA.MM.DD</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: RENAME -->
+          <div id="tab-rename" class="tab-pane fade-in" style="display: none">
+            <div class="tab-header">
+              <h2 data-i18n="title_rename">Rename Images (EXIF Date)</h2>
+              <button
+                id="btn-start-rename"
+                class="btn primary"
+                data-i18n="start_rename"
+              >
+                Start Renaming
+              </button>
+            </div>
+            <div class="options-panel">
+              <div class="option-row">
+                <label data-i18n="date_format">Date Format:</label>
+                <select id="rename-date-format">
+                  <option value="%Y%m%d">AAAAMMDD</option>
+                  <option value="%Y-%m-%d">AAAA-MM-DD</option>
+                  <option value="%Y_%m_%d" selected>AAAA_MM_DD</option>
+                  <option value="%Y.%m.%d">AAAA.MM.DD</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: DUPES -->
+          <div id="tab-dupes" class="tab-pane fade-in" style="display: none">
+            <div class="tab-header">
+              <h2 data-i18n="title_dupes">Find Duplicates</h2>
+              <button
+                id="btn-start-dupes"
+                class="btn primary"
+                data-i18n="start_dupes"
+              >
+                Scan Duplicates
+              </button>
+            </div>
+            <div class="options-panel">
+              <div class="option-row">
+                <label data-i18n="search_method">Method:</label>
+                <select id="dupe-method">
+                  <option value="exact" data-i18n="method_exact">
+                    Exact (SHA-256)
+                  </option>
+                  <option value="visual" data-i18n="method_visual" selected>
+                    Visual (pHash)
+                  </option>
+                  <option value="name" data-i18n="method_name">By Name</option>
+                </select>
+              </div>
+              <div class="option-row" id="dupe-threshold-row">
+                <label data-i18n="threshold">Visual Threshold (0-64):</label>
+                <input
+                  type="number"
+                  id="dupe-threshold"
+                  min="0"
+                  max="64"
+                  value="10"
+                />
+              </div>
+              <div class="option-row">
+                <label data-i18n="dupe_action">Auto Action:</label>
+                <select id="dupe-action">
+                  <option value="manual" data-i18n="action_manual" selected>
+                    Manual Selection
+                  </option>
+                  <option value="keep_largest" data-i18n="action_largest">
+                    Keep Largest Size
+                  </option>
+                  <option value="keep_newest" data-i18n="action_newest">
+                    Keep Newest
+                  </option>
+                  <option value="keep_oldest" data-i18n="action_oldest">
+                    Keep Oldest
+                  </option>
+                  <option value="keep_highest_res" data-i18n="action_hires">
+                    Keep Highest Res
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- DUPLICATE RESULTS VIEW (Hidden by default) -->
+          <div
+            id="tab-dupes-results"
+            class="tab-pane fade-in"
+            style="display: none"
+          >
+            <div class="results-header">
+              <h2 data-i18n="dupes_results">Duplicate Results</h2>
+              <div class="header-actions">
+                <button
+                  id="btn-back-dupes"
+                  class="btn secondary"
+                  data-i18n="back"
+                >
+                  Back
+                </button>
+                <div
+                  class="dropdown-wrapper"
+                  style="position: relative; display: inline-block"
+                >
+                  <button
+                    id="btn-auto-action-dropdown"
+                    class="btn secondary"
+                    style="display: flex; align-items: center; gap: 5px"
+                    title="Auto Action"
+                  >
+                    <span data-i18n="dupe_action" style="font-weight: 600"
+                      >Auto Action</span
+                    >
+                    <span style="font-size: 0.8rem">▼</span>
+                  </button>
+                  <div
+                    id="auto-action-dropdown-content"
+                    style="
+                      display: none;
+                      position: absolute;
+                      top: 100%;
+                      left: 0;
+                      background-color: var(--card-bg);
+                      min-width: 100%;
+                      box-shadow: var(--shadow);
+                      border: 1px solid var(--border-color);
+                      border-radius: var(--border-radius);
+                      z-index: 100;
+                      margin-top: 5px;
+                      flex-direction: column;
+                      overflow: hidden;
+                      white-space: nowrap;
+                    "
+                  >
+                    <button
+                      class="dropdown-item"
+                      data-action="keep_largest"
+                      data-i18n="action_largest"
+                    >
+                      Keep Largest Size
+                    </button>
+                    <button
+                      class="dropdown-item"
+                      data-action="keep_newest"
+                      data-i18n="action_newest"
+                    >
+                      Keep Newest
+                    </button>
+                    <button
+                      class="dropdown-item"
+                      data-action="keep_oldest"
+                      data-i18n="action_oldest"
+                    >
+                      Keep Oldest
+                    </button>
+                    <button
+                      class="dropdown-item"
+                      data-action="keep_highest_res"
+                      data-i18n="action_hires"
+                    >
+                      Keep Highest Res
+                    </button>
+                  </div>
+                </div>
+                <button
+                  id="btn-apply-dupes"
+                  class="btn danger"
+                  data-i18n="apply_deletions"
+                >
+                  Delete Selected (To Trash)
+                </button>
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+                gap: 15px;
+              "
+            >
+              <p
+                class="dupes-instructions-text"
+                data-i18n="dupes_instructions"
+                style="
+                  margin-bottom: 0px;
+                  font-size: 0.9rem;
+                  color: var(--text-color);
+                  opacity: 0.9;
+                "
+              >
+                Seleccione los grupos que serán procesados y dentro de cada
+                grupo, qué archivo desea conservar. El resto serán eliminados.
+              </p>
+              <div id="dupes-total-groups"></div>
+            </div>
+            <div id="dupes-list" class="dupes-list">
+              <!-- Dupe groups will be rendered here dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Panel -->
+        <div class="status-panel">
+          <!-- Convert Status -->
+          <div id="status-convert" class="status-content" style="display: flex">
+            <div
+              class="progress-wrapper"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 15px;
+              "
+            >
+              <div
+                class="progress-container"
+                style="flex-grow: 1; margin-bottom: 0"
+              >
+                <div class="progress-fill" id="progress-fill-convert"></div>
+                <div class="progress-text" id="progress-text-convert">0%</div>
+              </div>
+              <button
+                id="btn-stop-convert"
+                class="btn danger btn-stop"
+                style="display: none"
+                data-i18n="stop"
+              >
+                Detener
+              </button>
+            </div>
+            <div
+              style="
+                position: relative;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                height: 0;
+              "
+            >
+              <button
+                class="btn secondary btn-copy-logs"
+                data-target="logs-convert"
+                data-i18n-title="copy_logs"
+                style="
+                  position: absolute;
+                  right: 10px;
+                  top: 10px;
+                  z-index: 10;
+                  padding: 4px 8px;
+                  font-size: 1.2rem;
+                  background: var(--bg-color);
+                "
+              >
+                📋
+              </button>
+              <div
+                class="logs-container"
+                id="logs-convert"
+                style="height: 100%"
+              >
+                <div class="log info" data-i18n="ready">Ready.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Rename Status -->
+          <div id="status-rename" class="status-content" style="display: none">
+            <div
+              class="progress-wrapper"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 15px;
+              "
+            >
+              <div
+                class="progress-container"
+                style="flex-grow: 1; margin-bottom: 0"
+              >
+                <div class="progress-fill" id="progress-fill-rename"></div>
+                <div class="progress-text" id="progress-text-rename">0%</div>
+              </div>
+              <button
+                id="btn-stop-rename"
+                class="btn danger btn-stop"
+                style="display: none"
+                data-i18n="stop"
+              >
+                Detener
+              </button>
+            </div>
+            <div
+              style="
+                position: relative;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                height: 0;
+              "
+            >
+              <button
+                class="btn secondary btn-copy-logs"
+                data-target="logs-rename"
+                data-i18n-title="copy_logs"
+                style="
+                  position: absolute;
+                  right: 10px;
+                  top: 10px;
+                  z-index: 10;
+                  padding: 4px 8px;
+                  font-size: 1.2rem;
+                  background: var(--bg-color);
+                "
+              >
+                📋
+              </button>
+              <div class="logs-container" id="logs-rename" style="height: 100%">
+                <div class="log info" data-i18n="ready">Ready.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Dupes Status -->
+          <div id="status-dupes" class="status-content" style="display: none">
+            <div
+              class="progress-wrapper"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 15px;
+              "
+            >
+              <div
+                class="progress-container"
+                style="flex-grow: 1; margin-bottom: 0"
+              >
+                <div class="progress-fill" id="progress-fill-dupes"></div>
+                <div class="progress-text" id="progress-text-dupes">0%</div>
+              </div>
+              <button
+                id="btn-stop-dupes"
+                class="btn danger btn-stop"
+                style="display: none"
+                data-i18n="stop"
+              >
+                Detener
+              </button>
+            </div>
+            <div
+              style="
+                position: relative;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                height: 0;
+              "
+            >
+              <button
+                class="btn secondary btn-copy-logs"
+                data-target="logs-dupes"
+                data-i18n-title="copy_logs"
+                style="
+                  position: absolute;
+                  right: 10px;
+                  top: 10px;
+                  z-index: 10;
+                  padding: 4px 8px;
+                  font-size: 1.2rem;
+                  background: var(--bg-color);
+                "
+              >
+                📋
+              </button>
+              <div class="logs-container" id="logs-dupes" style="height: 100%">
+                <div class="log info" data-i18n="ready">Ready.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay" style="display: none"></div>
+
+    <!-- Confirm Modal -->
+    <div id="modal-confirm" class="modal" style="display: none">
+      <h3 id="confirm-title" data-i18n="confirm">Confirm</h3>
+      <p id="confirm-msg">Are you sure?</p>
+      <div class="modal-actions">
+        <button
+          id="btn-confirm-cancel"
+          class="btn secondary"
+          data-i18n="cancel"
+        >
+          Cancel
+        </button>
+        <button id="btn-confirm-ok" class="btn primary" data-i18n="ok">
+          OK
+        </button>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="modal-success" class="modal" style="display: none">
+      <h3 id="success-title" data-i18n="success">Success</h3>
+      <p id="success-msg"></p>
+      <div class="modal-actions">
+        <button class="btn primary close-modal" data-i18n="ok">OK</button>
+      </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="modal-info" class="modal" style="display: none">
+      <h3>📰 Información / About</h3>
+      <p>
+        <strong>Gestor de Fotos - Utilidad Imágenes Py</strong><br />
+        Version: v2.0
+      </p>
+      <p>Creado por: <strong>Firo</strong></p>
+      <p>
+        Contacto: <a href="mailto:firogv96@outlook.com">firogv96@outlook.com</a>
+      </p>
+      <div class="modal-actions">
+        <button class="btn primary close-modal" data-i18n="close">Close</button>
+      </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="modal-help" class="modal" style="display: none">
+      <h3 data-i18n="help_title">Ayuda / Help</h3>
+      <div id="help-content">
+        <!-- Will be populated by JS based on language -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn primary close-modal" data-i18n="close">Close</button>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
